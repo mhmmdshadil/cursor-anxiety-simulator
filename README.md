@@ -1,12 +1,12 @@
 # Cursor Anxiety Stimulator 🧠
 
-An interactive deep-dive into the biological cost of friction and "Dark Patterns" that define the modern web. This application serves as a psychological laboratory, measuring user stress through micro-interactions across 13 specialized protocols.
+An interactive deep-dive into the biological cost of friction and "Dark Patterns" that define the modern web. This application serves as a psychological laboratory, measuring user stress through micro-interactions across 13 specialized tasks.
 
 [Website](https://cursor-anxiety-simulator.vercel.app/)
 
 ## ✨ Core Features
 
-- **13 Investigative Protocols**: From kinetic obstruction to cognitive overload, each stage explores a unique dimension of UX friction.
+- **13 Investigative Tasks**: From kinetic obstruction to cognitive overload, each stage explores a unique dimension of UX friction.
 - **Psychological Load Profile**: A specialized SVG Radar Chart in the final report that visualizes metrics across five axes: Precision, Tempo, Control, Agitation, and Friction.
 - **Real-Time Bio-Stress Level**: A dynamic monitoring system that calculates "Anxiety Levels" based on missed targets, rage-clicks, and hesitation loops.
 - **Premium Dark Aesthetic**: A sophisticated dark theme built with glassmorphism, vibrant gradients, and high-contrast typography for maximum visual impact.
@@ -36,7 +36,7 @@ An interactive deep-dive into the biological cost of friction and "Dark Patterns
    npm run build
    ```
 
-## 🧬 List of Protocols
+## 🧬 List of Tasks
 
 1. **Latency Sensitivity**: Measuring temporal threshold through delayed feedback.
 2. **Affordance Deception**: Navigating misleading visual cues.

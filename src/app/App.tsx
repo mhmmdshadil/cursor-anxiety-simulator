@@ -24,7 +24,7 @@ export default function App() {
   const lastClickTime = useRef(0);
   const lastClickedElement = useRef<string | null>(null);
   const clickTimestamps = useRef<number[]>([]);
-  const mouseIdleTimer = useRef<NodeJS.Timeout | null>(null);
+  const mouseIdleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mainContentRef = useRef<HTMLDivElement>(null);
 
 
@@ -381,7 +381,7 @@ export default function App() {
     }
   };
 
-  // Section 5: Interruptions & Distractions
+  // Task 05: Constant Interruptions
   useEffect(() => {
     if (currentSection === 5 && !section5Completed) {
       // Toast appears after 2 seconds
@@ -718,7 +718,7 @@ export default function App() {
               <div>
                 <h3 className="text-sm font-black tracking-tight text-slate-100 uppercase">Friction Lab</h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Protocol {currentSection} / 13</span>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Task {currentSection} / 13</span>
                 </div>
               </div>
             </div>
@@ -794,7 +794,7 @@ export default function App() {
                     className="glass-button px-10 py-4 text-xl font-black shadow-2xl hover:scale-105 active:scale-95 transition-all bg-gradient-to-r from-purple-600 to-blue-600 text-white relative overflow-hidden group/btn"
                   >
                     <span className="relative z-10 flex items-center gap-3">
-                      Initialize Protocol
+                      Start Test
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 group-hover/btn:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
@@ -819,17 +819,15 @@ export default function App() {
               <div className="glass-panel p-6 md:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-100 mb-1">Protocol 01: Latency Frustration</h2>
-                    <p className="text-sm text-slate-300 font-medium italic">Delayed feedback and uncertain system states.</p>
+                    <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-100 mb-1">Task 01: The Waiting Game</h2>
+                    <p className="text-sm text-slate-300 font-medium italic">Dealing with buttons that take too long to respond.</p>
                   </div>
-                  <div className="px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-black uppercase tracking-widest">
-                    Feedback Gap
-                  </div>
+                  
                 </div>
 
                 <div className="space-y-6">
                   <div className="glass-panel border-white/10 p-8 text-center">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6">System Handshake Required</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6">Click the button to continue</h3>
 
                     <div className="flex flex-col items-center gap-6">
                       <button
@@ -845,7 +843,7 @@ export default function App() {
                         {section1Processing && (
                           <div className="w-4 h-4 border-[3px] border-amber-300 border-t-transparent rounded-full animate-spin" />
                         )}
-                        {section1Completed ? 'Success ✓' : section1Processing ? 'Processing...' : 'Establish Connection'}
+                        {section1Completed ? 'Success ✓' : section1Processing ? 'Processing...' : 'Connect'}
                       </button>
 
                       {section1Processing && (
@@ -897,17 +895,15 @@ export default function App() {
               <div className="glass-panel p-6 md:p-8">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-100 mb-1">Protocol 02: Affordance Deception</h2>
-                    <p className="text-sm text-slate-300 font-medium italic">Unclear UI states and misleading visual cues.</p>
+                    <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-100 mb-1">Task 02: Confusing Buttons</h2>
+                    <p className="text-sm text-slate-300 font-medium italic">Figuring out which button actually works.</p>
                   </div>
-                  <div className="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-400/30 text-purple-300 text-[10px] font-black uppercase tracking-widest">
-                    Visual Ambiguity
-                  </div>
+                  
                 </div>
 
                 <div className="space-y-6">
                   <div className="glass-panel border-white/10 p-8">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6 text-center">Locate the functional affordance</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6 text-center">Find the correct button to move forward</h3>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
                       {[
@@ -971,17 +967,15 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 03: Kinetic Obstruction</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Unstable targets and mechanical friction.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 03: Moving Target</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Trying to click a button that keeps moving away.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-pink-500/20 border border-pink-400/30 text-pink-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Target Shift
-                </div>
+                
               </div>
 
               <div className="space-y-10">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-12 shadow-inner relative overflow-hidden h-[400px]">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 text-center relative z-10">Capture the primary trigger</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 text-center relative z-10">Click the button</h3>
 
                   <div className="absolute inset-0 pointer-events-none">
                     <div className="absolute top-10 left-10 w-32 h-32 bg-blue-400/5 rounded-full blur-3xl animate-pulse" />
@@ -1007,7 +1001,7 @@ export default function App() {
                         : 'glass-button bg-blue-600 text-white shadow-2xl shadow-blue-500/20 hover:scale-105 active:scale-95'
                         }`}
                     >
-                      {section3Completed ? 'Target Captured ✓' : 'Establish Link'}
+                      {section3Completed ? 'Target Captured ✓' : 'Click Me'}
                     </button>
                   </div>
 
@@ -1049,7 +1043,7 @@ export default function App() {
                       onClick={() => setCurrentSection(4)}
                       className="glass-button px-10 py-4 font-black text-lg bg-pink-600 text-white shadow-xl shadow-pink-500/20"
                     >
-                      Continue Protocol 04 →
+                      Continue Task 04 →
                     </button>
                   )}
                 </div>
@@ -1064,12 +1058,10 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 04: Cognitive Paralysis</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Decision fatigue through excessive configuration.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 04: Too Many Choices</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Feeling overwhelmed by too many confusing settings.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-100 text-indigo-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Choice Overload
-                </div>
+                
               </div>
 
               <div className="space-y-10">
@@ -1086,7 +1078,7 @@ export default function App() {
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     <div className="space-y-6">
-                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Primary Permissions</h4>
+                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Privacy Settings</h4>
                       <div className="space-y-3 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar">
                         {[
                           { label: 'Enable automatic updates', info: 'Recommended' },
@@ -1120,7 +1112,7 @@ export default function App() {
 
                     <div className="space-y-8">
                       <div className="space-y-6">
-                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Security Parameters</h4>
+                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Security</h4>
                         <div className="glass-panel bg-slate-800/30 border-slate-600/60 p-6 space-y-4">
                           {['Public Profile', 'Matrix Sync', 'De-identified Tracking'].map((setting) => (
                             <div key={setting} className="flex items-center justify-between">
@@ -1186,7 +1178,7 @@ export default function App() {
                         : 'bg-indigo-600 text-white shadow-xl shadow-indigo-500/20'
                         }`}
                     >
-                      {section4Completed ? 'Confirmed ✓' : 'Commit Configuration'}
+                      {section4Completed ? 'Confirmed ✓' : 'Save Settings'}
                     </button>
                   </div>
                 </div>
@@ -1196,7 +1188,7 @@ export default function App() {
                       onClick={() => setCurrentSection(5)}
                       className="glass-button px-10 py-4 font-black text-lg bg-indigo-600 text-white shadow-xl shadow-indigo-500/20"
                     >
-                      Continue Protocol 05 →
+                      Continue Task 05 →
                     </button>
                   </div>
                 )}
@@ -1205,7 +1197,7 @@ export default function App() {
           </div>
         )}
 
-        {/* Section 5: Interruptions & Distractions */}
+        {/* Task 05: Constant Interruptions */}
         {currentSection === 5 && (
           <div className="max-w-5xl mx-auto px-6">
             {section5Banner && (
@@ -1231,12 +1223,10 @@ export default function App() {
             <div className="glass-panel p-4">
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h2 className="text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Section 5: Interruptions & Distractions</h2>
-                  <p className="text-muted-foreground">Complete the task while managing interruptions</p>
+                  <h2 className="text-2xl font-bold mb-1 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Task 05: Constant Interruptions</h2>
+                  <p className="text-muted-foreground">Trying to focus while popups get in your way.</p>
                 </div>
-                <div className="text-xs font-medium text-purple-300 bg-purple-100/50 px-3 py-1 rounded-full border border-purple-200/50 backdrop-blur-sm">
-                  Pattern: Attention Hijacking
-                </div>
+                
               </div>
 
               <div className="border-t border-gray-200/30 pt-3">
@@ -1289,7 +1279,7 @@ export default function App() {
                       onClick={() => setCurrentSection(6)}
                       className="glass-button px-10 py-4 font-black text-lg bg-indigo-600 text-white shadow-xl shadow-indigo-500/20"
                     >
-                      Continue Protocol 06 →
+                      Continue Task 06 →
                     </button>
                   </div>
                 )}
@@ -1300,7 +1290,7 @@ export default function App() {
                 <div className="glass-panel mt-6 p-6 flex items-center justify-between shadow-2xl border-l-4 border-l-orange-500 animate-in slide-in-from-bottom-5">
                   <div className="text-sm flex items-center gap-4 text-slate-200 font-medium">
                     <span className="text-2xl">🍪</span>
-                    <span>We use "essential" cookies to monitor your behavioral deviations.</span>
+                    <span>We use "essential" cookies to track how you use our site.</span>
                   </div>
                   <div className="flex gap-4">
                     <button onClick={() => { increaseAnxiety(1); }} className="px-5 py-2 text-[10px] font-black hover:bg-slate-700/30 rounded-xl transition-all uppercase tracking-[0.2em] text-slate-400">Settings</button>
@@ -1334,18 +1324,16 @@ export default function App() {
 
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 06: Pressure & Scarcity</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Artificial urgency and social-proof manipulation.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 06: Artificial Pressure</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Being rushed by fake timers and peer pressure.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Temporal Pressure
-                </div>
+                
               </div>
 
               <div className="space-y-10">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-10 shadow-inner">
                   <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Final Compliance Verification</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Final Check</h3>
                     <div className="flex items-center gap-2">
                       <div className="flex -space-x-3">
                         {[11, 12, 13, 14, 15].map(i => (
@@ -1371,7 +1359,7 @@ export default function App() {
                         />
                       </div>
                       <span className="text-sm font-bold leading-relaxed text-slate-200">
-                        I hereby acknowledge the <span className="underline decoration-indigo-500/30 underline-offset-4 text-indigo-400 cursor-help">Mandatory Arbitration Clause</span> and agree to the perpetual auto-renewal of all sub-licensed data processing scripts.
+                        I hereby acknowledge the <span className="underline decoration-indigo-500/30 underline-offset-4 text-indigo-400 cursor-help">Terms and Conditions</span> and agree to the perpetual auto-renewal of all sub-licensed data processing scripts.
                       </span>
                     </label>
 
@@ -1419,7 +1407,7 @@ export default function App() {
                     onClick={() => setCurrentSection(7)}
                     className="glass-button px-12 py-5 font-black text-xl bg-indigo-600 text-white shadow-2xl shadow-indigo-500/30 hover:scale-105 transition-all"
                   >
-                    Proceed to Protocol 07 →
+                    Proceed to Task 07 →
                   </button>
                 </div>
               )}
@@ -1433,17 +1421,15 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 07: False Progress Feedback</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Analyzing the psychological impact of non-linear wait times.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 07: Fake Loading Bars</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Waiting for a loading bar that gets stuck.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Deceptive Progress
-                </div>
+                
               </div>
 
               <div className="space-y-12">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-12 text-center shadow-inner">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-10">System Synchronization Laboratory</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-10">Loading Screen</h3>
 
                   <div className="flex justify-center mb-12">
                     <button
@@ -1454,7 +1440,7 @@ export default function App() {
                         : 'bg-indigo-600 text-white shadow-xl shadow-indigo-500/20 hover:-translate-y-1'
                         }`}
                     >
-                      {section7Completed ? 'Synchronization Complete ✓' : section7Waiting ? 'Calibrating Data Streams...' : 'Initialize Secure Sync'}
+                      {section7Completed ? 'Synchronization Complete ✓' : section7Waiting ? 'Calibrating Data Streams...' : 'Start Loading'}
                     </button>
                   </div>
 
@@ -1493,7 +1479,7 @@ export default function App() {
 
                   <div className="glass-panel bg-slate-800/30 border-l-4 border-l-slate-400 p-8">
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Protocol Metrics</span>
+                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Task Metrics</span>
                     </div>
                     <div className="space-y-4">
                       <div className="flex justify-between items-end">
@@ -1520,7 +1506,7 @@ export default function App() {
                       onClick={() => setCurrentSection(8)}
                       className="glass-button px-10 py-4 font-black bg-indigo-600 text-white shadow-xl shadow-indigo-500/20"
                     >
-                      Protocol 08 →
+                      Task 08 →
                     </button>
                   )}
                 </div>
@@ -1535,17 +1521,15 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 08: Ambiguous CTA</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Measuring decision latency through vague affordances.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 08: Unclear Instructions</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Guessing which button is the right one to press.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Unclear Intent
-                </div>
+                
               </div>
 
               <div className="space-y-12">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-16 text-center shadow-inner">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-12">Decision Matrix: Select Primary Action</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-12">Pick a Button to continue</h3>
 
                   <div className="flex flex-wrap gap-8 justify-center items-center mb-12">
                     {['Continue', 'Proceed', 'Next'].map((label) => (
@@ -1593,7 +1577,7 @@ export default function App() {
                       onClick={() => setCurrentSection(9)}
                       className="glass-button px-12 py-5 font-black bg-slate-900 text-white shadow-2xl shadow-slate-900/20 hover:scale-105 transition-all"
                     >
-                      Protocol 09 →
+                      Task 09 →
                     </button>
                   )}
                 </div>
@@ -1608,17 +1592,15 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 09: Delayed Feedback</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Obscuring validation errors to increase temporal cost.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 09: Late Errors</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Finding out about form errors only after you hit submit.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Post-Action Validation
-                </div>
+                
               </div>
 
               <div className="space-y-12">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-12 shadow-inner">
-                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-10 text-center">Identity Verification Schema</h3>
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-10 text-center">Fill out the Form</h3>
 
                   <div className="max-w-xl mx-auto space-y-8">
                     {['field1', 'field2', 'field3'].map((field, idx) => (
@@ -1653,7 +1635,7 @@ export default function App() {
                         : 'bg-slate-900 text-white shadow-xl shadow-slate-900/20 hover:-translate-y-1'
                         }`}
                     >
-                      {section9Completed ? 'Payload Accepted ✓' : 'Process Verification'}
+                      {section9Completed ? 'Payload Accepted ✓' : 'Submit Form'}
                     </button>
                   </div>
 
@@ -1681,7 +1663,7 @@ export default function App() {
                       onClick={() => setCurrentSection(10)}
                       className="glass-button px-12 py-5 font-black bg-indigo-600 text-white shadow-2xl shadow-indigo-500/20 hover:scale-105 transition-all"
                     >
-                      Protocol 10 →
+                      Task 10 →
                     </button>
                   )}
                 </div>
@@ -1696,12 +1678,10 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 10: Interaction Deception</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Conflicting affordances and behavioral glitching.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 10: Tricky Clicks</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Dealing with buttons that don't do what you expect.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-pink-500/20 border border-pink-400/30 text-pink-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Affordance Conflict
-                </div>
+                
               </div>
 
               <div className="space-y-12">
@@ -1714,7 +1694,7 @@ export default function App() {
                       : 'bg-slate-800/10 text-slate-300 border-slate-600/50 cursor-not-allowed hover:cursor-pointer hover:border-indigo-500/30 hover:text-indigo-400/40 hover:bg-indigo-500/20'
                       }`}
                   >
-                    <span className="relative z-10">{section10Completed ? 'Authorization Success ✓' : 'Engage Secondary Layer'}</span>
+                    <span className="relative z-10">{section10Completed ? 'Authorization Success ✓' : 'Click Here'}</span>
                     {!section10Completed && (
                       <div className="absolute inset-0 bg-indigo-500/0 group-hover:bg-indigo-500/5 transition-all duration-700 rounded-[2.3rem]" />
                     )}
@@ -1722,7 +1702,7 @@ export default function App() {
 
                   <div className="mt-16 text-center space-y-4">
                     <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
-                      Synaptic Loop State: <span className={section10HoverLoops > 0 ? 'text-indigo-400 animate-pulse' : ''}>{section10HoverLoops > 0 ? 'ACTIVE_CONFLICT_RECOVERED' : 'IDLE_WAITING'}</span>
+                      System Status: <span className={section10HoverLoops > 0 ? 'text-indigo-400 animate-pulse' : ''}>{section10HoverLoops > 0 ? 'ACTIVE_CONFLICT_RECOVERED' : 'IDLE_WAITING'}</span>
                     </div>
                     <div className="flex gap-8 justify-center items-center text-[10px] font-black uppercase tracking-widest text-slate-400">
                       <span>Rage Events: <span className="text-red-400">{section10Attempts}</span></span>
@@ -1745,7 +1725,7 @@ export default function App() {
                       onClick={() => setCurrentSection(11)}
                       className="glass-button px-12 py-5 font-black bg-slate-900 text-white shadow-2xl shadow-slate-900/20 hover:scale-105 transition-all"
                     >
-                      Protocol 11 →
+                      Task 11 →
                     </button>
                   )}
                 </div>
@@ -1760,12 +1740,10 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 11: Precision Targeting</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Testing neuromuscular control via micro-hit areas.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 11: Tiny Buttons</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Trying to click a ridiculously small close button.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Tiny Click Target
-                </div>
+                
               </div>
 
               <div className="space-y-12">
@@ -1780,10 +1758,10 @@ export default function App() {
                       <div className="glass-panel bg-slate-900/80 border-white/20 p-10 pr-16 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.3)] animate-in zoom-in-95 duration-500 relative ring-1 ring-white/10">
                         <div className="flex items-center gap-3 mb-4">
                           <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">System Priority Alert</h4>
+                          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-300">Important Message</h4>
                         </div>
                         <p className="text-base font-bold text-slate-100 leading-relaxed mb-6">
-                          High-velocity data stream detected. Please acknowledge the synaptic update to prevent session termination.
+                          Please close this popup to continue with the test.
                         </p>
                         <button
                           onClick={(e) => {
@@ -1802,7 +1780,7 @@ export default function App() {
                         </div>
                         <div>
                           <div className="text-3xl font-black text-slate-100 tracking-tight">Handshake Verified</div>
-                          <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mt-2">Protocol Metrics Logged</div>
+                          <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mt-2">Task Metrics Logged</div>
                         </div>
                       </div>
                     )}
@@ -1828,7 +1806,7 @@ export default function App() {
                       onClick={() => setCurrentSection(12)}
                       className="glass-button px-12 py-5 font-black bg-indigo-600 text-white shadow-2xl shadow-indigo-500/20 hover:scale-105 transition-all text-sm uppercase tracking-widest"
                     >
-                      Protocol 12 →
+                      Task 12 →
                     </button>
                   )}
                 </div>
@@ -1843,12 +1821,10 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 12: Shifting Targets</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Measuring kinetic frustration via layout instability.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 12: Dodging Buttons</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Clicking a button that shifts out of the way when you try.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-pink-500/20 border border-pink-400/30 text-pink-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Layout Shift
-                </div>
+                
               </div>
 
               <div className="space-y-12">
@@ -1871,7 +1847,7 @@ export default function App() {
                         : 'bg-slate-800/50 text-slate-200 hover:ring-8 hover:ring-indigo-500/10 active:scale-90'
                         }`}
                     >
-                      {section12Completed ? 'Interface Captured ✓' : 'Engage Static Layer'}
+                      {section12Completed ? 'Interface Captured ✓' : 'Click Me'}
                     </button>
                   </div>
 
@@ -1895,7 +1871,7 @@ export default function App() {
                       onClick={() => setCurrentSection(13)}
                       className="glass-button px-12 py-5 font-black bg-indigo-600 text-white shadow-2xl shadow-indigo-500/20 hover:scale-105 transition-all text-sm uppercase tracking-widest"
                     >
-                      Protocol 13 →
+                      Task 13 →
                     </button>
                   )}
                 </div>
@@ -1910,19 +1886,17 @@ export default function App() {
             <div className="glass-panel p-10 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
                 <div>
-                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Protocol 13: Forced Pacing</h2>
-                  <p className="text-lg text-slate-300 font-medium italic">Measuring temporal subversion via gated content streams.</p>
+                  <h2 className="text-4xl font-black tracking-tight text-slate-100 mb-2">Task 13: Forced Waiting</h2>
+                  <p className="text-lg text-slate-300 font-medium italic">Being forced to read slides at a very slow speed.</p>
                 </div>
-                <div className="px-4 py-2 rounded-xl bg-orange-500/20 border border-orange-500/30 text-orange-400 text-xs font-black uppercase tracking-widest self-start md:self-center">
-                  Pattern: Content Gating
-                </div>
+                
               </div>
 
               <div className="space-y-12">
                 <div className="glass-panel bg-slate-800/10 border-slate-600/60 p-12 mb-8 shadow-inner backdrop-blur-md min-h-[500px] flex flex-col">
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-12 pb-6 border-b border-slate-600/60">
-                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Protocol Documentation Stream</h3>
+                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Important Information</h3>
                       <div className="flex gap-2">
                         {[0, 1, 2, 3].map((i) => (
                           <div
@@ -1943,7 +1917,7 @@ export default function App() {
                     <div className="animate-in slide-in-from-right-8 duration-700 max-w-3xl mx-auto">
                       {section13CurrentSlide === 0 && (
                         <div className="space-y-6">
-                          <h4 className="text-3xl font-black text-slate-100 tracking-tight">Phase 01: Synaptic Tuning</h4>
+                          <h4 className="text-3xl font-black text-slate-100 tracking-tight">Phase 01: Part 1: Setup</h4>
                           <p className="text-xl text-slate-300 leading-relaxed font-medium">
                             To ensure optimal parity, the interface must calibrate its response latency to your specific neural patterns. This process is mandatory and cannot be bypassed.
                           </p>
@@ -2031,17 +2005,17 @@ export default function App() {
               <div className="relative z-10">
                 <div className="mb-12">
                   <h1 className="text-7xl font-black mb-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent tracking-tighter">
-                    Experiment Conclusion
+                    Your Test Results
                   </h1>
-                  <p className="text-3xl text-slate-100 font-bold tracking-tight">This is the biological cost of friction.</p>
+                  <p className="text-3xl text-slate-100 font-bold tracking-tight">Here is how frustrating websites affect you.</p>
                   <p className="text-xl text-slate-400 italic mt-6 font-medium border-l-4 border-indigo-500/20 pl-8 leading-relaxed max-w-2xl">
-                    Anxiety level is calculated based on micro-interactions, missed targets, and hesitation loops detected throughout the 13 investigative protocols.
+                    Your stress score is based on how much you hesitated, how many times you clicked in anger, and the mistakes you made during the test.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
                   <div className="glass-panel bg-slate-800/50 p-10 shadow-xl border-slate-600/60 ring-1 ring-black/5 flex flex-col items-center justify-center">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-8 self-start">Psychological Load Profile</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-8 self-start">Your Frustration Profile</h3>
 
                     <div className="relative w-full aspect-square max-w-[320px]">
                       <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(79,70,229,0.2)]">
@@ -2138,7 +2112,7 @@ export default function App() {
                   <div className="glass-panel bg-slate-800/50 p-10 shadow-xl border-slate-600/60 ring-1 ring-black/5">
                     <div className="flex items-center justify-between mb-12">
                       <div>
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-2">Behavioral Anxiety Matrix</h3>
+                        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-2">Overall Stress Level</h3>
                         <div className="text-2xl font-black text-slate-100">System Resonance State</div>
                       </div>
                       <div className="text-7xl font-black text-indigo-400 tracking-tighter">{anxietyLevel}<span className="text-3xl text-slate-300 ml-1">/100</span></div>
@@ -2167,12 +2141,12 @@ export default function App() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
                   {[
-                    { label: 'Total Interaction Events', value: stats.totalClicks, color: 'text-indigo-400', icon: '🖱️' },
-                    { label: 'Cognitive Hesitations', value: stats.hesitations + stats.cursorHesitations, color: 'text-purple-400', icon: '❓' },
-                    { label: 'Goal Obstructions', value: stats.retries, color: 'text-orange-400', icon: '🚫' },
-                    { label: 'Temporal Investment', value: `${stats.timeSpent}s`, color: 'text-blue-400', icon: '⏳' },
-                    { label: 'Precision Failures', value: stats.missedClicks, color: 'text-pink-400', icon: '🎯' },
-                    { label: 'Reactive Frustration', value: stats.rageClicks, color: 'text-red-400', icon: '💢' },
+                    { label: 'Total Clicks', value: stats.totalClicks, color: 'text-indigo-400', icon: '🖱️' },
+                    { label: 'Times You Hesitated', value: stats.hesitations + stats.cursorHesitations, color: 'text-purple-400', icon: '❓' },
+                    { label: 'Times You Failed a Task', value: stats.retries, color: 'text-orange-400', icon: '🚫' },
+                    { label: 'Time Spent', value: `${stats.timeSpent}s`, color: 'text-blue-400', icon: '⏳' },
+                    { label: 'Missed Clicks', value: stats.missedClicks, color: 'text-pink-400', icon: '🎯' },
+                    { label: 'Angry Clicks', value: stats.rageClicks, color: 'text-red-400', icon: '💢' },
                   ].map((stat, i) => (
                     <div key={i} className="glass-panel bg-slate-800/10 border-white hover:bg-slate-800/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 p-10 group shadow-sm">
                       <div className="text-4xl mb-6 group-hover:scale-125 transition-transform duration-500">{stat.icon}</div>
@@ -2180,6 +2154,38 @@ export default function App() {
                       <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{stat.label}</div>
                     </div>
                   ))}
+                </div>
+
+                {/* New Analysis Section */}
+                <div className="glass-panel bg-slate-800/50 p-10 shadow-xl border-slate-600/60 ring-1 ring-black/5 mb-16">
+                  <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400 mb-8 border-b border-indigo-500/20 pb-4">What We Tested</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-sm">
+                    {[
+                      { task: 1, desc: 'Your patience when dealing with buttons that have delayed feedback.' },
+                      { task: 2, desc: 'Your confusion levels when facing unclear UI states and misleading colors.' },
+                      { task: 3, desc: 'Your mechanical frustration with unstable, moving targets.' },
+                      { task: 4, desc: 'How you handle being overwhelmed by too many confusing choices.' },
+                      { task: 5, desc: 'Your ability to focus through constant popups and notifications.' },
+                      { task: 6, desc: 'How you react to fake timers and manipulative peer pressure.' },
+                      { task: 7, desc: 'Your frustration tolerance when loading bars get stuck and deceive you.' },
+                      { task: 8, desc: 'Your hesitation when guessing which button is the right one to press.' },
+                      { task: 9, desc: 'Your reaction to finding out about errors only after you submit.' },
+                      { task: 10, desc: 'Your response to tricky buttons that do not do what you expect.' },
+                      { task: 11, desc: 'Your accuracy when forced to click ridiculously small targets.' },
+                      { task: 12, desc: 'Your reaction when a button shifts out of the way right as you click.' },
+                      { task: 13, desc: 'Your patience when forced to read information at an artificially slow speed.' }
+                    ].map((item, i) => (
+                      <div key={i} className="flex gap-4 items-start group">
+                        <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-black text-xs shrink-0 group-hover:scale-110 transition-transform">
+                          {item.task}
+                        </div>
+                        <p className="text-slate-300 font-medium leading-relaxed pt-1">
+                          <span className="text-slate-100 font-bold mr-1">Task {item.task}:</span> 
+                          {item.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="glass-panel bg-slate-900 border-none p-16 mb-16 shadow-3xl relative overflow-hidden group">
@@ -2208,13 +2214,13 @@ export default function App() {
                       onClick={() => setCurrentSection(1)}
                       className="px-12 py-6 border-2 border-slate-600 bg-slate-800/10 hover:bg-slate-800/50 rounded-[2rem] transition-all font-black text-xl backdrop-blur-md shadow-xl text-slate-100"
                     >
-                      Review Protocols
+                      Review Tasks
                     </button>
                   </div>
 
                   <div className="text-right">
                     <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Simulated Environment</div>
-                    <div className="text-sm font-bold text-slate-300">Protocol 14: Final_Reflection_v1.0.4</div>
+                    <div className="text-sm font-bold text-slate-300">Task 14: Final_Reflection_v1.0.4</div>
                   </div>
                 </div>
               </div>
